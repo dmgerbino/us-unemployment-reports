@@ -11,7 +11,10 @@ Served with GitHub Pages from the root of the `main` branch. No build tools beyo
 | `YYYY-MM.html` | One report per data month (for example `2026-11.html` is November 2026 data, released December 4, 2026). |
 | `index.html` | A copy of the newest monthly report. Made by `tools/build.py`; don't edit it by hand. |
 | `archive.html` | List of all monthly reports. Made by `tools/build.py`. |
-| `tools/build.py` | Rebuilds `index.html` and `archive.html` from the monthly files. |
+| `tools/build.py` | Rebuilds `index.html` and `archive.html`, draws missing share images and writes the share tags into every page. |
+| `tools/og.py` | Draws one month's 1200x630 share image into `og/` from the numbers on its page. |
+| `og/YYYY-MM.png` | Share image for each month, used by link previews on X, LinkedIn and others. |
+| `tools/fonts/` | Public Sans and IBM Plex Mono (SIL Open Font License) for the share image. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
 
 ## Adding a month
@@ -28,7 +31,9 @@ Each new report is drafted for approval first and is only committed after it's a
 4. Rewrite the prose: top-line headline and takeaways, the month's story, the "This month" lines under each measure, the step-by-step "What it shows now" lines, and the back-calculated numbers in the formulas (they use that month's labor force).
 5. Check every figure against the BLS tables.
 6. Add a line to "What changed on this page".
-7. Run `python3 tools/build.py`, look at the page, commit.
+7. Run `python3 tools/build.py`. It draws `og/YYYY-MM.png` and writes the share tags (Open Graph, X card, canonical link, description) into the new page, `index.html` and `archive.html`. Look at the page and the image, then commit.
+
+The share image keeps the bottom 100 px empty, because X shows the site name over that part of the picture. If you correct a number that the image shows, run `python3 tools/build.py --images` so the image matches.
 
 ## Recording revisions
 
