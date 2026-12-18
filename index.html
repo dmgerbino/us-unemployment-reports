@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Unemployment Ladder: November 2026</title>
+<meta name="claude:search" content="A monthly explainer of the U.S. jobs report built on Bureau of Labor Statistics data. It walks through the six unemployment measures, U-1 to U-6, as a ladder of nested bars, shows the month's headline numbers, a featured story on young workers, and how payroll estimates were revised up or down. Clean federal-statistics look in a single reading column, like a plain-language economic release or jobs report explainer.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Built from "The Unemployment Ladder" (October 2026). Same look; dark mode uses pure black. */
+:root{
+  color-scheme:light;
+  --bg:#f7f8fa; --surface:#ffffff; --ink:#18212e; --muted:#5a6676; --rule:#dde2ea;
+  --accent:#1a4480; --accent-soft:#e3ebf6; --ghost:#c9d3e1;
+  --up:#a3381f; --down:#2b6b47; --flat:#5a6676;
+  --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000000; --surface:#0d1117; --ink:#e6eaf0; --muted:#9aa6b6; --rule:#263040;
+  --accent:#7fa8e0; --accent-soft:#16202f; --ghost:#34425a;
+  --up:#f08a6c; --down:#6fc495; --flat:#9aa6b6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#0d1117; --ink:#e6eaf0; --muted:#9aa6b6; --rule:#263040;
+  --accent:#7fa8e0; --accent-soft:#16202f; --ghost:#34425a;
+  --up:#f08a6c; --down:#6fc495; --flat:#9aa6b6; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:clip;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:calc(32px + env(safe-area-inset-top,0px));padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.6rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--font-data);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+section{display:flex;flex-direction:column;gap:18px}
+a{color:var(--accent)}
+.chg{font-family:var(--font-data);font-variant-numeric:tabular-nums;font-size:.85rem;white-space:nowrap}
+.chg.up{color:var(--up)} .chg.down{color:var(--down)} .chg.flat{color:var(--flat)}
+.draft{font-family:var(--font-data);font-size:.75rem;color:var(--muted);border:1px dashed var(--rule);padding:6px 10px;align-self:flex-start}
+
+header{display:flex;flex-direction:column;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:22px}
+.source-line{font-size:.875rem;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.stat{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.stat .label{font-size:.8rem;color:var(--muted);font-weight:600}
+.stat .value{font-family:var(--font-data);font-size:1.75rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .sub{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.takeaways{display:flex;flex-direction:column;gap:10px;margin:0;padding-left:1.2em;max-width:68ch}
+
+.chart{background:var(--surface);border:1px solid var(--rule);padding:22px 20px 16px;display:flex;flex-direction:column;gap:12px}
+.rung{display:grid;grid-template-columns:52px minmax(0,1fr) 64px;align-items:end;gap:12px}
+.mid{display:flex;flex-direction:column;gap:2px}
+.mid .name{font-size:.82rem;color:var(--muted);line-height:1.3}
+.mid .name b{color:var(--ink);font-weight:600}
+.rung .tag{font-family:var(--font-data);font-weight:600;font-size:.9rem}
+.track{position:relative;height:30px}
+.bar{position:absolute;left:0;top:5px;height:20px;background:var(--accent);border-radius:0 2px 2px 0}
+.bar.subset{background:transparent;border:2px solid var(--accent)}
+.ghost{position:absolute;left:0;top:0;height:30px;border-right:2px dashed var(--muted)}
+.rung .val{font-family:var(--font-data);font-weight:600;font-size:1.05rem;padding-bottom:4px;text-align:right;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:52px minmax(0,1fr) 64px;gap:12px}
+.axis .ticks{position:relative;height:18px;border-top:1px solid var(--rule)}
+.axis .ticks span{position:absolute;top:2px;transform:translateX(-50%);font-family:var(--font-data);font-size:.7rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:10px;vertical-align:middle;margin-right:6px}
+.divider{border-top:1px dashed var(--rule);margin:2px 0}
+
+/* revisions chart: zero line in the middle */
+.rev{display:grid;grid-template-columns:44px minmax(0,1fr) 128px;align-items:center;gap:10px}
+.rev .m{font-family:var(--font-data);font-size:.85rem;font-weight:600}
+.rev .t{position:relative;height:26px}
+.rev .zero{position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--muted)}
+.rev .b{position:absolute;top:6px;height:14px;background:var(--accent)}
+.rev .b.neg{background:var(--up)}
+.rev .first{position:absolute;top:0;height:26px;width:0;border-left:2px dashed var(--ink)}
+.rev .txt{font-family:var(--font-data);font-size:.78rem;text-align:right;line-height:1.3;font-variant-numeric:tabular-nums}
+.rev .txt span{display:block}
+
+.tablebox{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:var(--accent-soft)}
+th:first-child,td:first-child{text-align:left}
+td{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--font-body);font-weight:600}
+td .cn{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+td.cur{font-weight:600;color:var(--accent)}
+tr:last-child td{border-bottom:0}
+
+.measures{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.measure{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.measure .side{display:flex;flex-direction:column;gap:4px}
+.measure .code{font-family:var(--font-data);font-size:1.6rem;font-weight:600;color:var(--accent);line-height:1}
+.measure .big{font-family:var(--font-data);font-size:1.25rem;font-weight:600}
+.measure .body{display:flex;flex-direction:column;gap:12px}
+.formula{font-family:var(--font-data);font-size:.85rem;background:var(--accent-soft);padding:10px 12px;border-radius:3px;overflow-x:auto;white-space:nowrap}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:.95rem;margin:0}
+.dl dt{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;padding-top:3px}
+.dl dd{margin:0}
+
+.steps{display:flex;flex-direction:column;gap:14px}
+.step{background:var(--surface);border:1px solid var(--rule);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.step .pair{font-family:var(--font-data);font-weight:600;color:var(--accent)}
+.step .gap{font-size:.85rem;color:var(--muted)}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:10px}
+
+.log{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--rule)}
+.log li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding-top:10px;font-size:.92rem}
+.log time{font-family:var(--font-data);font-size:.82rem;color:var(--muted)}
+
+footer{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:8px;font-size:.85rem;color:var(--muted)}
+
+@media (max-width:560px){
+  .measure{grid-template-columns:1fr;gap:12px}
+  .measure .side{flex-direction:row;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .rung,.axis{grid-template-columns:40px minmax(0,1fr) 52px;gap:8px}
+  .rev{grid-template-columns:34px minmax(0,1fr) 96px;gap:6px}
+  .log li{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Employment Situation · November 2026 data</span>
+  <h1>The Unemployment Ladder</h1>
+  <p>A plain-language read of the latest U.S. jobs report, plus a guide to the six ways the government measures unemployment, from the narrowest (U-1) to the broadest (U-6).</p>
+  <p class="source-line">Source: U.S. Bureau of Labor Statistics, <a href="https://www.bls.gov/news.release/empsit.nr0.htm" target="_blank" rel="noopener">The Employment Situation, November 2026</a> (USDL-26-1747), released Friday, December 4, 2026, and <a href="https://www.bls.gov/news.release/empsit.t15.htm" target="_blank" rel="noopener">Table A-15</a>. Figures are seasonally adjusted unless noted. The December report is scheduled for Friday, January 8, 2027.</p>
+  <span class="draft">Checked against BLS tables on December 18, 2026</span>
+  <nav class="toc" aria-label="Sections">
+    <a href="#topline">Top line</a><a href="#story">Young workers</a><a href="#ladder">The ladder</a><a href="#table">Six readings</a><a href="#revisions">Revisions</a><a href="#defs">Definitions</a><a href="#diff">Step by step</a><a href="#updates">Updates</a>
+  </nav>
+</header>
+
+<!-- TOP LINE -->
+<section aria-labelledby="topline">
+  <span class="eyebrow">1 · Top line</span>
+  <h2 id="topline">The rate fell to 4.0%, but mostly because fewer people were looking</h2>
+  <div class="stats" id="stats"></div>
+  <p class="muted small">Color key: green means the change is good for workers, red means it is bad. For participation and jobs, a rise is good.</p>
+  <ul class="takeaways">
+    <li><strong>The unemployment rate dipped to 4.0%.</strong> It was 4.1% in October and 4.5% a year ago. A 0.1-point move is within the survey's normal month-to-month noise.</li>
+    <li><strong>The drop came from people leaving the job hunt, not from new jobs.</strong> The number unemployed fell by 200,000, but the household survey found only 22,000 more people working. The rest left the labor force, and participation slipped to 61.8%. The share of adults with a job held at 59.3%.</li>
+    <li><strong>Employers cut 6,000 jobs.</strong> That's the third month this year with a decline, by current estimates. Revisions also took 78,000 jobs out of September and October, and September is now nearly flat at +3,000. The 12-month average before November was 67,000 a month.</li>
+    <li><strong>The broad measures improved more than the headline.</strong> U-6 fell from 7.9% to 7.5%, because 384,000 fewer people were stuck in part-time work they didn't want, and discouraged workers fell by 120,000.</li>
+    <li><strong>Where jobs came from:</strong> health care +17,000 and manufacturing +13,000. Transportation and warehousing lost 13,000 (couriers and messengers −22,000), retail lost 6,000, and financial activities lost 5,000.</li>
+  </ul>
+  <p class="muted small">Year-over-year comparisons of household-survey <em>levels</em>, like the number unemployed, are affected by BLS's annual population adjustments each January, so treat them as approximate. Rates are less affected.</p>
+</section>
+
+<!-- STORY -->
+<section aria-labelledby="story">
+  <span class="eyebrow">2 · This month's story</span>
+  <h2 id="story">Teens are finding work, but the early 20s have lost ground since summer</h2>
+  <p>The youngest workers usually feel a slowdown first, because they have the least experience and are the easiest to stop hiring. This year the picture splits by age.</p>
+  <div class="chart" role="img" id="agechart" aria-label="Unemployment rate by age, November 2026 compared with November 2025."></div>
+  <ul class="takeaways">
+    <li><strong>Teens improved the most of any age group.</strong> The rate for 16- to 19-year-olds fell from 16.3% to 13.5% over the year. About 849,000 teens were unemployed, down from 1.06 million, and the share of teens with a job rose from 30.4% to 31.3%, even though there are fewer teens in the population.</li>
+    <li><strong>The 20 to 24 group is moving the other way lately.</strong> Its rate is 7.7%, still below last year's 8.3%, but up from 7.1% in July and August. Young women in that age group went from 6.8% in October to 7.9% in November.</li>
+    <li><strong>Why it matters:</strong> people in their early 20s are mostly recent graduates looking for a first full-time job. In a "low-hire" market, where companies keep their staff but add few people, they are the ones left waiting.</li>
+  </ul>
+  <p class="muted small">Youth numbers come from a small slice of the 60,000-household survey, so a single month's move can be noise. The year-over-year change and the trend since summer are better guides. From BLS Tables A-1 and A-10.</p>
+</section>
+
+<!-- LADDER -->
+<section aria-labelledby="ladder">
+  <span class="eyebrow">3 · The six measures at a glance</span>
+  <h2 id="ladder">Each rung counts more people as "underused"</h2>
+  <p>Think of U-1 through U-6 as a ladder. U-1 and U-2 are narrow slices of the unemployed. U-3 is the official rate. Each rung above it adds a new group of people who aren't fully using their ability to work, so the number can only get bigger as you climb.</p>
+  <div class="chart" id="ladderchart" role="img" aria-label="Bar chart of November 2026 rates: U-1 1.8%, U-2 1.8%, U-3 4.0%, U-4 4.2%, U-5 4.9%, U-6 7.5%, with dashed markers for November 2025 values."></div>
+</section>
+
+<!-- TABLE -->
+<section aria-labelledby="table">
+  <span class="eyebrow">4 · Detailed breakout</span>
+  <h2 id="table">U-1 through U-6, last six readings</h2>
+  <p class="muted small">Percent, seasonally adjusted. Changes are in percentage points. From BLS Table A-15.</p>
+  <div class="tablebox"><table id="utable"></table></div>
+  <p class="muted small">Not seasonally adjusted, the official rate was 3.8% in November and U-6 was 7.2%. "Seasonally adjusted" means BLS strips out predictable calendar swings (summer jobs ending, holiday hiring) so you can compare one month to the next fairly.</p>
+</section>
+
+<!-- REVISIONS -->
+<section aria-labelledby="revisions">
+  <span class="eyebrow">5 · Revisions</span>
+  <h2 id="revisions">Revisions have cut 110,000 jobs from this year's first payroll estimates</h2>
+  <p>The payroll number is an estimate from a survey of businesses, and many of them reply late. So BLS publishes a first estimate, then revises it in each of the next two reports as more replies come in. This chart shows how each month's count has moved.</p>
+  <div class="chart" id="revchart" role="img" aria-label="Payroll job changes by month in 2026, first estimate compared with the latest estimate."></div>
+  <ul class="takeaways" id="revnotes"></ul>
+  <div class="note">
+    <p><strong>What gets revised, and when.</strong> Payroll jobs are revised twice in the two reports after their first release, then again once a year when BLS lines the survey up with tax records (the "benchmark"), published with January data in early February. The unemployment rates come from the household survey and are not revised month to month. Instead, each January report, with December data, BLS updates its seasonal adjustment and revises five years of the adjusted rates, usually by a tenth of a point or less.</p>
+    <p><strong>What the January 8 report will change:</strong> a second estimate for November, a final estimate for October, and the yearly update to the household-survey rates on this page. When those land, this page will show what moved.</p>
+  </div>
+</section>
+
+<!-- DEFINITIONS -->
+<section aria-labelledby="defs">
+  <span class="eyebrow">6 · Definitions for beginners</span>
+  <h2 id="defs">What each measure actually counts</h2>
+  <div class="note">
+    <p><strong>Three words to know first.</strong> You are <strong>unemployed</strong> if you have no job, are available to work, and actively looked for work in the past 4 weeks (or are waiting to be called back from a layoff). The <strong>labor force</strong> is everyone who is employed plus everyone who is unemployed. Anyone else, like retirees, full-time students, or people who stopped looking, is <strong>not in the labor force</strong>. A rate is always "people in the group ÷ people in the base."</p>
+  </div>
+
+  <div class="measures">
+    <article class="measure">
+      <div class="side"><span class="code">U-1</span><span class="big">1.8%</span><span class="chg down">−0.1 m/m</span><span class="chg flat">0.0 y/y</span></div>
+      <div class="body">
+        <h3>Long-term-ish unemployed [Long-term unemployment rate]</h3>
+        <p>People who have been unemployed for 15 weeks (about 3½ months) or longer, as a share of the labor force. It answers: <em>how many people are stuck searching for a long time?</em></p>
+        <div class="formula">Unemployed 15+ weeks ÷ labor force ≈ 3.1M ÷ 170.5M</div>
+        <dl class="dl"><dt>Example</dt><dd>Maria lost her office job in July and is still applying everywhere in November. She counts in U-1.</dd>
+        <dt>This month</dt><dd>Down a tenth to 1.8%. Separately, BLS reports 1.9 million people unemployed 27 weeks or more, which is 28.0% of all unemployed. That share is high, a sign that people who lose jobs are taking a long time to land new ones.</dd></dl>
+      </div>
+    </article>
+
+    <article class="measure">
+      <div class="side"><span class="code">U-2</span><span class="big">1.8%</span><span class="chg down">−0.1 m/m</span><span class="chg down">−0.3 y/y</span></div>
+      <div class="body">
+        <h3>Lost their job [Job-loser rate]</h3>
+        <p>People who are unemployed because they were laid off, fired, or finished a temporary job, as a share of the labor force. It answers: <em>how many people are jobless because of something that happened to them, rather than by choice?</em></p>
+        <div class="formula">Job losers + completed temp jobs ÷ labor force ≈ 3.1M ÷ 170.5M</div>
+        <dl class="dl"><dt>Example</dt><dd>Devon's warehouse cut his shift in October and he's looking for work. He counts in U-2. His friend who quit to find a better job does not.</dd>
+        <dt>This month</dt><dd>Down to 1.8%, the lowest of the last six readings and down from 2.1% a year ago. Layoff-driven unemployment is not rising, even with payrolls slipping.</dd></dl>
+      </div>
+    </article>
+
+    <article class="measure">
+      <div class="side"><span class="code">U-3</span><span class="big">4.0%</span><span class="chg down">−0.1 m/m</span><span class="chg down">−0.5 y/y</span></div>
+      <div class="body">
+        <h3>The official unemployment rate [Official unemployment rate]</h3>
+        <p>All unemployed people, for any reason and for any length of time, as a share of the labor force. This is "the unemployment rate" you hear on the news.</p>
+        <div class="formula">All unemployed ÷ labor force = 6.87M ÷ 170.51M = 4.0%</div>
+        <dl class="dl"><dt>Example</dt><dd>Maria, Devon, the friend who quit, and a college graduate looking for a first job all count.</dd>
+        <dt>This month</dt><dd>Down a tenth to 4.0%, the lowest of the last six readings. It has stayed between 4.0% and 4.2% since July.</dd></dl>
+      </div>
+    </article>
+
+    <article class="measure">
+      <div class="side"><span class="code">U-4</span><span class="big">4.2%</span><span class="chg down">−0.2 m/m</span><span class="chg down">−0.7 y/y</span></div>
+      <div class="body">
+        <h3>Official rate + discouraged workers [Discouraged-worker rate]</h3>
+        <p>Adds "discouraged workers": people who want a job and could start, looked in the past year, but stopped looking because they believe no jobs are available for them. They are added to the top <em>and</em> the bottom of the fraction.</p>
+        <div class="formula">(unemployed + discouraged) ÷ (labor force + discouraged) ≈ 7.20M ÷ 170.83M</div>
+        <dl class="dl"><dt>Example</dt><dd>Jim, 58, applied for months, heard nothing, and concluded nobody will hire someone his age. He stopped searching. He isn't in U-3, but he is in U-4.</dd>
+        <dt>This month</dt><dd>Down to 4.2%. Discouraged workers fell by 120,000 to 328,000.</dd></dl>
+      </div>
+    </article>
+
+    <article class="measure">
+      <div class="side"><span class="code">U-5</span><span class="big">4.9%</span><span class="chg down">−0.2 m/m</span><span class="chg down">−0.6 y/y</span></div>
+      <div class="body">
+        <h3>U-4 + everyone else "marginally attached" [Marginally attached rate]</h3>
+        <p>Adds all other "marginally attached" workers: people who want a job, could start, and looked in the past year, but didn't look in the last 4 weeks for <em>any</em> reason, such as child care, school, health, or transportation. Discouraged workers are one type of marginally attached worker, so U-5 includes everyone in U-4.</p>
+        <div class="formula">(unemployed + all marginally attached) ÷ (labor force + all marginally attached) ≈ 8.4M ÷ 172.0M</div>
+        <dl class="dl"><dt>Example</dt><dd>Aisha wants to work and job-hunted in the summer, but paused this month because her child care fell through. She's in U-5 but not U-4.</dd>
+        <dt>This month</dt><dd>Down to 4.9%, the lowest of the last six readings. The marginally attached group, 1.5 million people, changed little.</dd></dl>
+      </div>
+    </article>
+
+    <article class="measure">
+      <div class="side"><span class="code">U-6</span><span class="big">7.5%</span><span class="chg down">−0.4 m/m</span><span class="chg down">−1.2 y/y</span></div>
+      <div class="body">
+        <h3>U-5 + involuntary part-timers [Underemployment rate]</h3>
+        <p>U-5 plus people working part time "for economic reasons": they want full-time work but can only get part-time hours, or their hours were cut. This is the broadest measure BLS publishes. It's often called the "underemployment rate" or the "real unemployment rate," because it counts everyone who wants more work than they have.</p>
+        <div class="formula">(U-5 group + involuntary part-timers) ÷ (labor force + all marginally attached) ≈ 12.9M ÷ 172.0M</div>
+        <dl class="dl"><dt>Example</dt><dd>Tom was a full-time retail manager. His store cut him to 25 hours a week, and he can't find a full-time job. He has a job, so he isn't unemployed in U-3, but he counts in U-6.</dd>
+        <dt>This month</dt><dd>Down to 7.5%, the biggest one-month drop of any measure, and down from 8.7% a year ago. Involuntary part-timers fell by 384,000 to 4.5 million.</dd></dl>
+      </div>
+    </article>
+  </div>
+  <p class="muted small">Values marked ≈ are back-calculated from published rates and the labor force (170.51 million), so they are rounded estimates. BLS publishes the rates directly.</p>
+</section>
+
+<!-- DIFFERENTIALS -->
+<section aria-labelledby="diff">
+  <span class="eyebrow">7 · Step by step</span>
+  <h2 id="diff">What changes from one measure to the next, and why it matters</h2>
+
+  <div class="steps">
+    <div class="step">
+      <span class="pair">U-2 vs U-1 · 1.8% vs 1.8%</span>
+      <p><strong>What's different:</strong> These two are not stacked on each other. They slice the same group of unemployed people in two different ways. U-1 sorts by <em>how long</em> someone has been unemployed. U-2 sorts by <em>why</em> they're unemployed. Someone laid off six months ago is in both. Someone laid off last week is only in U-2. Someone who quit a job five months ago is only in U-1.</p>
+      <p><strong>Why the numbers move differently:</strong> U-2 reacts fast to layoffs, so it's an early warning. U-1 reacts slowly, because people need 15 weeks of searching before they show up. U-1 rises when finding a job gets harder and stays elevated after a downturn ends.</p>
+      <p><strong>What it shows now:</strong> Both edged down. Layoffs aren't accelerating, but the long-term unemployed are 28% of all jobless people. That is a "low-hire, low-fire" market: few people lose jobs, but those who do wait a long time.</p>
+    </div>
+
+    <div class="step">
+      <span class="pair">U-3 vs U-2 · 4.0% vs 1.8% <span class="gap">(gap 2.2)</span></span>
+      <p><strong>What's different:</strong> U-3 counts all unemployed people. On top of job losers (U-2), it adds people who <em>quit</em> to find something else, people <em>re-entering</em> the workforce, and <em>new entrants</em> like recent graduates. Same denominator, bigger numerator.</p>
+      <p><strong>Why the gap moves:</strong> The gap is made of people choosing to search. It widens when lots of people quit (a sign of confidence) or when many return to job-hunting at once.</p>
+      <p><strong>What it shows now:</strong> The gap held at 2.2 points. Quitters, re-entrants, and new entrants fell about as much as job losers did.</p>
+    </div>
+
+    <div class="step">
+      <span class="pair">U-4 vs U-3 · 4.2% vs 4.0% <span class="gap">(gap 0.2)</span></span>
+      <p><strong>What's different:</strong> U-4 adds discouraged workers, people who have given up looking because they think no work is out there. Because they're not looking, the official rate ignores them.</p>
+      <p><strong>Why the gap moves:</strong> The gap widens when people give up, which can make the official rate look <em>better</em> while things are getting <em>worse</em>.</p>
+      <p><strong>What it shows now:</strong> The gap shrank from 0.3 to 0.2 as discouraged workers fell by 120,000. So the people who left the labor force this month mostly weren't giving up on a bad job market.</p>
+    </div>
+
+    <div class="step">
+      <span class="pair">U-5 vs U-4 · 4.9% vs 4.2% <span class="gap">(gap 0.7)</span></span>
+      <p><strong>What's different:</strong> U-5 adds people who want work but aren't looking for reasons other than discouragement: family duties, school, illness, no transportation.</p>
+      <p><strong>Why the gap moves:</strong> This gap tracks barriers to working, like child care costs or health issues, more than the job market itself.</p>
+      <p><strong>What it shows now:</strong> Steady at 0.7 points. Barriers to working haven't changed much.</p>
+    </div>
+
+    <div class="step">
+      <span class="pair">U-6 vs U-5 · 7.5% vs 4.9% <span class="gap">(gap 2.6)</span></span>
+      <p><strong>What's different:</strong> Every rung below U-6 counts people <em>without</em> a job. U-6 is the first to count people who <em>have</em> a job: part-timers who want full-time work but can't get it. They're already in the labor force, so U-6 adds them to the top of the fraction only.</p>
+      <p><strong>Why the gap moves:</strong> When business slows, many employers trim hours before they lay anyone off, so this gap often widens early. When business picks up, hours come back first.</p>
+      <p><strong>What it shows now:</strong> The gap fell from 2.8 to 2.6 points as 384,000 fewer people were stuck in part-time work. That's the most encouraging sign in this report.</p>
+    </div>
+
+    <div class="step">
+      <span class="pair">U-6 vs U-3 · 7.5% vs 4.0% <span class="gap">(the big picture, gap 3.5)</span></span>
+      <p><strong>What's different:</strong> This is the comparison you'll see most in the news. U-6 adds three groups U-3 leaves out: discouraged workers, others who want work but aren't looking right now, and involuntary part-timers.</p>
+      <p><strong>Why the gap moves:</strong> In a strong job market, U-6 falls faster than U-3. In a weakening market, it usually rises faster.</p>
+      <p><strong>What it shows now:</strong> The gap shrank from 4.2 points a year ago (8.7 vs 4.5) to 3.5. The hidden slack the headline doesn't count has improved more than the headline itself.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><strong>How to read them together.</strong> If all six rise at once, the job market is clearly weakening. If U-3 falls while U-4 to U-6 rise, people may be giving up or getting stuck in part-time work. If U-2 jumps first, layoffs are starting. In November 2026 all six held steady or fell, while payrolls slipped: the people who have jobs are getting more hours, but employers are adding almost no one.</p>
+  </div>
+</section>
+
+<!-- UPDATES -->
+<section aria-labelledby="updates">
+  <span class="eyebrow">8 · Updates</span>
+  <h2 id="updates">This page changes when BLS changes its numbers</h2>
+  <p>Each month's jobs report gets its own page, and this page always shows the latest one. When BLS revises a number shown here, the page is corrected and the change is listed below, with the old and new values.</p>
+  <p class="small"><a href="archive.html">All monthly reports</a></p>
+  <h3>What changed on this page</h3>
+  <ul class="log">
+    <li><time datetime="2026-12-18">Dec 18, 2026</time><span>First edition, from the November 2026 report released December 4.</span></li>
+  </ul>
+</section>
+
+<footer>
+  <span><strong>Sources.</strong> U.S. Bureau of Labor Statistics, <a href="https://www.bls.gov/news.release/empsit.nr0.htm" target="_blank" rel="noopener">The Employment Situation, November 2026</a>, released December 4, 2026; <a href="https://www.bls.gov/news.release/empsit.t15.htm" target="_blank" rel="noopener">Table A-15, Alternative measures of labor underutilization</a>; <a href="https://www.bls.gov/news.release/empsit.t01.htm" target="_blank" rel="noopener">Table A-1</a>; <a href="https://www.bls.gov/news.release/empsit.t10.htm" target="_blank" rel="noopener">Table A-10</a>; <a href="https://www.bls.gov/web/empsit/cesnaicsrev.htm" target="_blank" rel="noopener">CES revisions to total nonfarm</a>.</span>
+  <span>Household-survey measures (unemployment rates, U-1 to U-6, participation) come from the Current Population Survey of about 60,000 households. Payroll jobs and earnings come from the establishment survey of businesses and government agencies. Next release: January 8, 2027 (December data).</span>
+</footer>
+
+</div>
+
+<script>
+{
+const D = {
+  months:["Nov 2025","Jul","Aug","Sep","Oct","Nov 2026"],
+  u:[
+    {k:"U-1",name:"Long-term unemployment rate",short:"jobless 15+ weeks",subset:true,v:[1.8,1.7,1.8,1.8,1.9,1.8]},
+    {k:"U-2",name:"Job-loser rate",short:"laid off or temp job ended",subset:true,v:[2.1,2.0,1.9,1.9,1.9,1.8]},
+    {k:"U-3",name:"Official unemployment rate",short:"all unemployed",v:[4.5,4.1,4.1,4.2,4.1,4.0]},
+    {k:"U-4",name:"Discouraged-worker rate",short:"U-3 + discouraged workers",v:[4.9,4.4,4.4,4.4,4.4,4.2]},
+    {k:"U-5",name:"Marginally attached rate",short:"U-4 + other marginally attached",v:[5.5,5.1,5.1,5.0,5.1,4.9]},
+    {k:"U-6",name:"Underemployment rate, or \"real\" unemployment rate",short:"U-5 + involuntary part-timers",v:[8.7,7.9,7.7,7.6,7.9,7.5]}
+  ],
+  stats:[
+    {label:"Unemployment rate (U-3)",value:"4.0%",subs:[["−0.1","down"," vs Oct (4.1%)"],["−0.5","down"," vs Nov 2025 (4.5%)"]]},
+    {label:"Payroll jobs added",value:"−6K",subs:[["","","Sept revised to +3K, Oct to +144K"],["","","Prior 12-month avg: +67K/mo"]]},
+    {label:"People unemployed",value:"6.87M",subs:[["−200K","down"," vs Oct"],["−913K","down"," vs Nov 2025"]]},
+    {label:"Labor force participation",value:"61.8%",subs:[["−0.1","up"," vs Oct (61.9%)"],["−0.7","up"," vs Nov 2025 (62.5%)"]]},
+    {label:"Avg hourly earnings",value:"$38.10",subs:[["","","+0.2% vs Oct"],["","","+3.0% vs Nov 2025"]]},
+    {label:"Broadest rate (U-6)",value:"7.5%",subs:[["−0.4","down"," vs Oct (7.9%)"],["−1.2","down"," vs Nov 2025 (8.7%)"]]}
+  ],
+  ages:[["16–17",17.2,15.4],["18–19",15.6,12.3],["20–24",8.3,7.7],["25–34",4.9,4.1],["35–44",3.4,3.1],["45–54",3.2,2.8],["55+",3.1,2.8]],
+  /* thousands: [month, first estimate, latest estimate, which estimate is latest] */
+  payroll:[["Jan",130,160,3],["Feb",-92,-156,3],["Mar",178,214,3],["Apr",115,148,3],["May",172,63,3],["Jun",57,31,3],["Jul",-23,-10,3],["Aug",162,186,3],["Sep",29,3,3],["Oct",165,144,2],["Nov",-6,-6,1]]
+};
+const $ = id => document.getElementById(id);
+const fmt = n => (n>0?"+":n<0?"−":"")+Math.abs(n);
+const pp = n => (n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(1);
+const cls = n => n>0?"up":n<0?"down":"flat"; /* for unemployment rates, up is bad */
+
+$("stats").innerHTML = D.stats.map(s=>`<div class="stat"><span class="label">${s.label}</span><span class="value">${s.value}</span><span class="sub">${s.subs.map(([c,k,t])=>`<span>${c?`<span class="chg ${k}">${c}</span>`:""}${t}</span>`).join("")}</span></div>`).join("");
+
+/* Ladder */
+const MAX=9, w=v=>(v/MAX*100).toFixed(3)+"%";
+const last=D.months.length-1;
+const rung=u=>`<div class="rung"><span class="tag">${u.k}</span><div class="mid"><span class="name"><b>[${u.name}]</b> · ${u.short}</span><div class="track"><div class="ghost" style="width:${w(u.v[0])}"></div><div class="bar${u.subset?" subset":""}" style="width:${w(u.v[last])}"></div></div></div><span class="val">${u.v[last].toFixed(1)}%</span></div>`;
+$("ladderchart").innerHTML = D.u.slice(0,2).map(rung).join("")+`<div class="divider"></div>`+D.u.slice(2).map(rung).join("")+
+ `<div class="axis" aria-hidden="true"><span></span><div class="ticks">${[0,2,4,6,8].map(t=>`<span style="left:${w(t)}">${t}%</span>`).join("")}</div><span></span></div>
+ <p class="muted small">Names in brackets are the common names used by journalists and economists. BLS itself labels these U-1 through U-6 and only calls U-3 the official rate.</p>
+ <div class="legend"><span><i style="background:var(--accent)"></i>Nov 2026, nested measures</span><span><i style="border:2px solid var(--accent)"></i>Nov 2026, slices of U-3</span><span><i style="border-right:2px dashed var(--muted);width:10px"></i>Nov 2025 level</span></div>`;
+
+/* U table */
+$("utable").innerHTML = `<thead><tr><th>Measure</th>${D.months.map(m=>`<th>${m}</th>`).join("")}<th>1-month chg</th><th>1-year chg</th></tr></thead><tbody>`+
+ D.u.map(u=>{const m=+(u.v[last]-u.v[last-1]).toFixed(1), y=+(u.v[last]-u.v[0]).toFixed(1);
+   return `<tr><td>${u.k}<span class="cn">${u.name}</span></td>${u.v.map((v,i)=>`<td${i===last?' class="cur"':''}>${v.toFixed(1)}</td>`).join("")}<td><span class="chg ${cls(m)}">${m===0?"0.0":pp(m)}</span></td><td><span class="chg ${cls(y)}">${y===0?"0.0":pp(y)}</span></td></tr>`}).join("")+`</tbody>`;
+
+/* Age chart */
+const AMAX=20, aw=v=>(v/AMAX*100).toFixed(2)+"%";
+$("agechart").innerHTML = D.ages.map(([a,y,n])=>`<div class="rung"><span class="tag">${a}</span><div class="mid"><span class="name">${pp(+(n-y).toFixed(1))} points vs Nov 2025 (${y.toFixed(1)}%)</span><div class="track"><div class="ghost" style="width:${aw(y)}"></div><div class="bar" style="width:${aw(n)}"></div></div></div><span class="val">${n.toFixed(1)}%</span></div>`).join("")+
+ `<div class="axis" aria-hidden="true"><span></span><div class="ticks">${[0,5,10,15,20].map(t=>`<span style="left:${aw(t)}">${t}%</span>`).join("")}</div><span></span></div>
+ <div class="legend"><span><i style="background:var(--accent)"></i>Nov 2026</span><span><i style="border-right:2px dashed var(--muted);width:10px"></i>Nov 2025</span></div>`;
+
+/* Revisions chart */
+const RMAX=250, pos=v=>(50+v/RMAX*50).toFixed(2);
+const est=["","first estimate","second estimate","final estimate"];
+$("revchart").innerHTML = D.payroll.map(([m,f,l,n])=>{
+  const lo=Math.min(0,l), left=pos(lo), width=(Math.abs(l)/RMAX*50).toFixed(2), d=l-f;
+  return `<div class="rev"><span class="m">${m}</span><div class="t"><div class="zero"></div><div class="b${l<0?" neg":""}" style="left:${left}%;width:${width}%"></div>${n>1?`<div class="first" style="left:${pos(f)}%"></div>`:""}</div>
+  <span class="txt"><span>${fmt(l)}K</span><span class="${n>1?`chg ${d>0?"down":d<0?"up":"flat"}`:"muted"}">${n>1?`${d===0?"no change":fmt(d)+"K"} vs first`:est[n]}</span></span></div>`}).join("")+
+ `<div class="rev" aria-hidden="true"><span></span><div class="axis-r" style="position:relative;height:18px;border-top:1px solid var(--rule)">${[-250,0,250].map(t=>`<span style="position:absolute;top:2px;left:${pos(t)}%;transform:translateX(-50%);font-family:var(--font-data);font-size:.7rem;color:var(--muted)">${fmt(t)}K</span>`).join("")}</div><span></span></div>
+ <div class="legend"><span><i style="background:var(--accent)"></i>Latest estimate, jobs added</span><span><i style="background:var(--up)"></i>Latest estimate, jobs lost</span><span><i style="border-right:2px dashed var(--ink);width:10px"></i>First estimate</span></div>
+ <p class="muted small">Thousands of jobs, seasonally adjusted. January to September are final sample-based estimates, October is the second estimate, and November is the first. All are subject to the annual benchmark in February.</p>`;
+
+const revd=D.payroll.filter(p=>p[3]>1), down=revd.filter(p=>p[2]<p[1]), net=revd.reduce((s,p)=>s+p[2]-p[1],0);
+$("revnotes").innerHTML = `<li><strong>${down.length} of ${revd.length} revised months went down.</strong> Added together, revisions so far this year change the count by ${fmt(net)}K jobs, so first estimates have been a little too high on balance.</li>
+<li><strong>May had the biggest cut:</strong> first reported at +172K, now +63K. September went from +29K to +3K, so the economy added almost no jobs that month.</li>
+<li><strong>November's −6K is a first estimate.</strong> It will be revised on January 8 and again in early February.</li>`;
+
+}
+</script>
+</body>
+</html>
