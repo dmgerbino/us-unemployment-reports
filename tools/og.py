@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "tools" / "fonts"
 W, H, SAFE = 1200, 630, 100          # SAFE = empty band at the bottom
-# @dmgerbino share-card style: pure black, Inter, brand blue, coral for the one number that matters.
+# @dmgerbino share-card style: pure black, Inter, brand blue, coral only when the headline rate rose.
 BG, INK, MUTED, BLUE, CORAL = "#000000", "#F0EDEA", "#A39F99", "#5B9BD5", "#FF6B52"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
@@ -84,6 +84,9 @@ def right(g, x, y, text, font, fill):
 def render(report_path):
     d = read_report(report_path)
     st = d["stats"]
+    u3, u3chg = st["Unemployment rate (U-3)"]
+    # The headline rate is coral only when it rose (worse for workers); blue when it fell or held.
+    HEAD = CORAL if u3chg.startswith("+") else BLUE
     img = Image.new("RGB", (W, H), BG)
     g = ImageDraw.Draw(img)
     x0, x1 = 64, W - 64
@@ -96,7 +99,7 @@ def render(report_path):
     g.text((x0 + g.textlength(month, font=f32), 118),
            f" · U.S. jobs report, released {short_date(d['released'])}", font=f32, fill=MUTED)
 
-    # U-1 to U-6 ladder: blue bars, coral for the official rate (the number on the right)
+    # U-1 to U-6 ladder: blue bars; the U-3 bar takes the headline color
     top, step, bar_h = 190, 32, 18
     lab_w = 64
     track_x, track_w = x0 + lab_w, 640
@@ -106,17 +109,16 @@ def render(report_path):
         y = top + i * step
         g.text((x0, y - 4), k, font=f22, fill=MUTED)
         w = max(2, round(track_w * v / vmax))
-        color = CORAL if k == "U-3" else BLUE
+        color = HEAD if k == "U-3" else BLUE
         box = [track_x, y, track_x + w, y + bar_h]
         if i < 2:   # U-1 and U-2 are slices of U-3, drawn as outlines like on the page
             g.rectangle(box, outline=color, width=2)
         else:
             g.rectangle(box, fill=color)
-        g.text((track_x + w + 12, y - 4), f"{v:.1f}%", font=f22b, fill=CORAL if k == "U-3" else INK)
+        g.text((track_x + w + 12, y - 4), f"{v:.1f}%", font=f22b, fill=HEAD if k == "U-3" else INK)
 
     # The one number that matters, top right
-    u3, u3chg = st["Unemployment rate (U-3)"]
-    right(g, x1, 168, u3, inter(104, "Bold"), CORAL)
+    right(g, x1, 168, u3, inter(104, "Bold"), HEAD)
     fm = inter(26)
     for i, line in enumerate(wrap(g, f"Official rate, {change_words(u3chg)}", fm, 300)[:3]):
         right(g, x1, 300 + i * 34, line, fm, MUTED)
