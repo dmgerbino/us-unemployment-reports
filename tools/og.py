@@ -12,19 +12,19 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "tools" / "fonts"
 W, H, SAFE = 1200, 630, 100          # SAFE = empty band at the bottom
-BG, INK, MUTED, RULE = "#f7f8fa", "#18212e", "#5a6676", "#dde2ea"
-ACCENT, SOFT, DOWN, UP = "#1a4480", "#e3ebf6", "#2b6b47", "#a3381f"
+# @dmgerbino share-card style: pure black, Inter, brand blue, coral for the one number that matters.
+BG, INK, MUTED, BLUE, CORAL = "#000000", "#F0EDEA", "#A39F99", "#5B9BD5", "#FF6B52"
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
-def sans(size, weight):
-    f = ImageFont.truetype(str(FONTS / "PublicSans[wght].ttf"), size)
-    f.set_variation_by_axes([weight])
-    return f
+def inter(size, weight="Regular"):
+    return ImageFont.truetype(str(FONTS / f"Inter-{weight}.otf"), size)
 
 
-def mono(size, bold=False):
-    name = "IBMPlexMono-SemiBold.ttf" if bold else "IBMPlexMono-Regular.ttf"
-    return ImageFont.truetype(str(FONTS / name), size)
+def short_date(long):
+    """'December 18, 2026' -> 'Dec 18, 2026'"""
+    m, rest = long.split(" ", 1)
+    return m[:3] + " " + rest
 
 
 def text_of(html, pattern):
@@ -40,6 +40,7 @@ def read_report(path):
         "label": text_of(t, r'<span class="eyebrow">Employment Situation · (.*?) data</span>'),
         "headline": text_of(t, r'<h2 id="topline">(.*?)</h2>'),
         "checked": text_of(t, r'Checked against BLS tables on ([A-Z][a-z]+ \d{1,2}, \d{4})'),
+        "released": text_of(t, r'released [A-Z][a-z]+, ([A-Z][a-z]+ \d{1,2}, \d{4})'),
         "u": [],
         "stats": {},
     }
@@ -65,66 +66,76 @@ def wrap(draw, text, font, width):
     return lines
 
 
+def change_words(change):
+    """'−0.1 vs Oct (4.1%)' -> 'down from 4.1% in Oct'"""
+    m = re.match(r"([−+]?)([\d.]+) vs (\w+) \(([^)]+)\)", change)
+    if not m:
+        return change
+    sign, amount, month, before = m.groups()
+    if float(amount) == 0:
+        return f"unchanged from {month}"
+    return f"{'down' if sign == '−' else 'up'} from {before} in {month}"
+
+
+def right(g, x, y, text, font, fill):
+    g.text((x - g.textlength(text, font=font), y), text, font=font, fill=fill)
+
+
 def render(report_path):
     d = read_report(report_path)
+    st = d["stats"]
     img = Image.new("RGB", (W, H), BG)
     g = ImageDraw.Draw(img)
     x0, x1 = 64, W - 64
 
-    # Eyebrow, title, headline
-    g.text((x0, 50), f"EMPLOYMENT SITUATION · {d['label'].upper()} DATA",
-           font=mono(21, True), fill=ACCENT)
-    g.text((x0, 84), "The Unemployment Ladder", font=sans(62, 800), fill=INK)
-    hf = sans(30, 600)
-    lines = wrap(g, d["headline"], hf, x1 - x0)[:2]
-    for i, line in enumerate(lines):
-        g.text((x0, 170 + i * 40), line, font=hf, fill=MUTED)
-    g.rectangle([x0, 262, x1, 264], fill=INK)
+    # Title and the month line
+    g.text((x0, 40), "The Unemployment Ladder", font=inter(60, "Bold"), fill=INK)
+    month = d["label"]
+    f32 = inter(32)
+    g.text((x0, 118), month, font=f32, fill=BLUE)
+    g.text((x0 + g.textlength(month, font=f32), 118),
+           f" · U.S. jobs report, released {short_date(d['released'])}", font=f32, fill=MUTED)
 
-    # Three headline numbers on the left
-    picks = [("Unemployment rate (U-3)", "Official rate"),
-             ("Broadest rate (U-6)", "Broadest rate"),
-             ("Payroll jobs added", "Payroll jobs")]
-    col = 182
-    for i, (key, short) in enumerate(picks):
-        value, change = d["stats"].get(key, ("", ""))
-        x = x0 + i * col
-        g.text((x, 288), short.upper(), font=mono(17, True), fill=MUTED)
-        g.text((x, 314), value, font=mono(54, True), fill=INK)
-        if key == "Payroll jobs added":
-            change = "first estimate"
-        color = DOWN if change.startswith("−") else UP if change.startswith("+") else MUTED
-        g.text((x, 386), change.replace(" (", "\n("), font=mono(17), fill=color, spacing=4)
-
-    # Mini ladder on the right
-    lx, lw = 650, x1 - 650
-    g.text((lx, 288), "U-1 TO U-6, PERCENT", font=mono(17, True), fill=MUTED)
-    top, step, bar_h = 318, 30, 16
+    # U-1 to U-6 ladder: blue bars, coral for the official rate (the number on the right)
+    top, step, bar_h = 190, 32, 18
+    lab_w = 64
+    track_x, track_w = x0 + lab_w, 640
     vmax = 10.0
-    track_x, track_w = lx + 64, lw - 64 - 66
+    f22, f22b = inter(22, "SemiBold"), inter(22, "SemiBold")
     for i, (k, v, _prev) in enumerate(d["u"]):
         y = top + i * step
-        g.text((lx, y - 2), k, font=mono(18, True), fill=INK)
-        g.rectangle([track_x, y + 2, track_x + track_w, y + 2 + bar_h], fill=SOFT)
-        w = round(track_w * v / vmax)
+        g.text((x0, y - 4), k, font=f22, fill=MUTED)
+        w = max(2, round(track_w * v / vmax))
+        color = CORAL if k == "U-3" else BLUE
+        box = [track_x, y, track_x + w, y + bar_h]
         if i < 2:   # U-1 and U-2 are slices of U-3, drawn as outlines like on the page
-            g.rectangle([track_x, y + 2, track_x + w, y + 2 + bar_h], outline=ACCENT, width=2)
+            g.rectangle(box, outline=color, width=2)
         else:
-            g.rectangle([track_x, y + 2, track_x + w, y + 2 + bar_h], fill=ACCENT)
-        vt = f"{v:.1f}%"
-        g.text((x1 - g.textlength(vt, font=mono(18, True)), y - 2), vt, font=mono(18, True), fill=INK)
+            g.rectangle(box, fill=color)
+        g.text((track_x + w + 12, y - 4), f"{v:.1f}%", font=f22b, fill=CORAL if k == "U-3" else INK)
 
-    # Source line, kept above the empty band
-    g.rectangle([x0, 500, x1, 501], fill=RULE)
-    g.text((x0, 506), f"Source: U.S. Bureau of Labor Statistics · Published {d['checked']}",
-           font=mono(17), fill=MUTED)
-    assert 506 + 22 <= H - SAFE, "text reaches into the empty band"
+    # The one number that matters, top right
+    u3, u3chg = st["Unemployment rate (U-3)"]
+    right(g, x1, 168, u3, inter(104, "Bold"), CORAL)
+    fm = inter(26)
+    for i, line in enumerate(wrap(g, f"Official rate, {change_words(u3chg)}", fm, 300)[:3]):
+        right(g, x1, 300 + i * 34, line, fm, MUTED)
+
+    # Bottom row: two more numbers, then the date
+    y = 404
+    for i, (key, label) in enumerate([("Broadest rate (U-6)", "Broadest rate (U-6)"),
+                                     ("Payroll jobs added", "Payroll jobs, first est.")]):
+        x = x0 + i * 340
+        g.text((x, y), label, font=inter(26), fill=MUTED)
+        g.text((x, y + 34), st[key][0], font=inter(60, "Bold"), fill=INK)
+    right(g, x1, 434, "Source: U.S. Bureau of Labor Statistics", inter(22), MUTED)
+    right(g, x1, 466, f"Published {short_date(d['checked'])}", inter(28, "Bold"), INK)
+    assert y + 34 + 72 <= H - SAFE, "text reaches into the empty band"
 
     out = ROOT / "og" / (report_path.stem + ".png")
     out.parent.mkdir(exist_ok=True)
     img.save(out, optimize=True)
     return out, d
-
 
 if __name__ == "__main__":
     for arg in sys.argv[1:]:
