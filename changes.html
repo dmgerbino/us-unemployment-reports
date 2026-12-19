@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Changes to The Unemployment Ladder</title>
+<!-- share:start -->
+<link rel="canonical" href="https://dmgerbino.github.io/us-unemployment-reports/changes.html">
+<meta name="description" content="Every change to The Unemployment Ladder, newest first: new monthly reports, BLS revisions, and design, wording and typography fixes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Unemployment Ladder">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://dmgerbino.github.io/us-unemployment-reports/changes.html">
+<meta property="og:title" content="Changes to The Unemployment Ladder">
+<meta property="og:description" content="Every change to The Unemployment Ladder, newest first: new monthly reports, BLS revisions, and design, wording and typography fixes.">
+<meta property="og:image" content="https://dmgerbino.github.io/us-unemployment-reports/og/2026-11.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Unemployment Ladder, latest edition (November 2026): headline unemployment numbers and a bar chart of U-1 to U-6.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dmgerbino">
+<meta name="twitter:title" content="Changes to The Unemployment Ladder">
+<meta name="twitter:description" content="Every change to The Unemployment Ladder, newest first: new monthly reports, BLS revisions, and design, wording and typography fixes.">
+<meta name="twitter:image" content="https://dmgerbino.github.io/us-unemployment-reports/og/2026-11.png">
+<meta name="twitter:image:alt" content="The Unemployment Ladder, latest edition (November 2026): headline unemployment numbers and a bar chart of U-1 to U-6.">
+<!-- share:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap">
+<script>(function(){var t=null;try{t=localStorage.getItem("ul-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
+<style>
+/* @dmgerbino design system. Dark is the default; light applies only when the reader picks it. */
+:root{font-size:16px;color-scheme:dark;--bg:#000000;--surface:#0D0D0D;--ink:#F0EDEA;--muted:#888580;--rule:#1F1F1F;--accent:#5B9BD5;--mark:#FF6B52;--toggle-track:#1F1F1F;--knob:#F0EDEA}
+:root[data-theme="light"]{color-scheme:light;--bg:#F7F6F3;--surface:#FFFFFF;--ink:#1A1918;--muted:#5C5750;--rule:#E2DFD8;--accent:#2C4A6E;--mark:#C8412D;--toggle-track:#E2DFD8;--knob:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:.875rem;color:var(--muted)}
+.toggle{position:relative;display:inline-block;width:52px;height:28px;cursor:pointer;flex:none}
+.toggle input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.toggle-track{position:absolute;inset:0;border-radius:14px;background:var(--toggle-track);border:1px solid var(--rule)}
+.toggle-track::after{content:'';position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--knob);border:1px solid var(--rule);transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+.toggle input:checked+.toggle-track::after{transform:translateX(24px)}
+.toggle input:focus-visible+.toggle-track{outline:3px solid var(--mark);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.toggle-track::after{transition:none}}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:1.953rem;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:1.25rem;line-height:1.3;margin:16px 0 8px}
+p{margin:0;color:var(--muted);max-width:60ch}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.reports{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.reports li a{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:12px;padding:12px 16px;color:inherit;text-decoration:none}
+.reports li a:hover{border-color:var(--accent)}
+.reports .nm{font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.reports .hl{line-height:1.4}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.log li{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.log .kind{align-self:flex-start;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.log .txt{margin:0;color:var(--ink);line-height:1.5;max-width:none}
+.log .meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.875rem;color:var(--muted)}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:24px;font-size:.875rem;color:var(--muted)}
+.footnav{display:flex;flex-wrap:wrap;gap:8px 24px}
+</style></head><body><main>
+<div class="top"><span id="theme-label" aria-live="polite">Dark mode</span><label class="toggle" for="theme-toggle"><input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="true" checked><span class="toggle-track"></span></label></div>
+<h1>Changes to The Unemployment Ladder</h1>
+<p>Every change to this site is listed here, newest first, so you can see what changed and when. That includes each new monthly report, corrections when the Bureau of Labor Statistics revises its numbers, and fixes to design, wording and typography, however small. The full history of the code is on <a href="https://github.com/dmgerbino/us-unemployment-reports/commits/main">GitHub</a>.</p>
+<p>10 changes since December 18, 2026.</p>
+<section aria-labelledby="d2026-12-19"><h2 id="d2026-12-19"><time datetime="2026-12-19">December 19, 2026</time></h2>
+<ul class="log">
+<li><span class="kind">Site</span><p class="txt">Added this Changes page. It lists every change to the site, from new reports and BLS revisions to small design, wording and typography fixes. Every page links to it from the footer, and each report&#x27;s own &quot;What changed on this page&quot; list now comes from the same record, so the two always match.</p></li>
+</ul></section>
+<section aria-labelledby="d2026-12-18"><h2 id="d2026-12-18"><time datetime="2026-12-18">December 18, 2026</time></h2>
+<ul class="log">
+<li><span class="kind">Design</span><p class="txt">Changed the color of the headline rate (4.0%) and the U-3 bar on the share image from coral to blue, because the rate fell. From now on they turn coral only in a month when the official rate rises.</p><span class="meta"><span><a href="https://github.com/dmgerbino/us-unemployment-reports/commit/18eb2c7">See the code change</a></span></span></li>
+<li><span class="kind">Design</span><p class="txt">Redrew the share image in the new style: black background, the Inter typeface, a blue month label, the six measures as bars, and the release and publish dates. The bottom strip stays empty because X shows the site name there.</p><span class="meta"><span><a href="https://github.com/dmgerbino/us-unemployment-reports/commit/7812d8c">See the code change</a></span></span></li>
+<li><span class="kind">Typography</span><p class="txt">Changed the typefaces from Public Sans for text and IBM Plex Mono for numbers to IBM Plex Sans for both, with IBM Plex Serif for headlines. Every text size now comes from one scale (12, 14, 16, 20, 25 and 31 pixels, with the page title growing to 49 pixels on wide screens), and all numbers use same-width digits so columns line up.</p><span class="meta"><span><a href="https://github.com/dmgerbino/us-unemployment-reports/commit/7812d8c">See the code change</a></span></span></li>
+<li><span class="kind">Design</span><p class="txt">Restyled the site to match the other @dmgerbino reports. Pages now open in dark mode on a black background, with a switch at the top to change to light mode (before, they followed your device&#x27;s setting). The colors are blue for the main data, coral for changes that are bad for workers and green for changes that are good. Spacing follows an 8-pixel grid, cards have rounded corners, report pages have a link to all monthly reports at the top, and the archive lists each report as a card.</p><span class="meta"><span><a href="https://github.com/dmgerbino/us-unemployment-reports/commit/7812d8c">See the code change</a></span></span></li>
+<li><span class="kind">Design</span><p class="txt">Added a share image and link-preview details to every page, so a link posted on X, LinkedIn or in a text message shows a picture of the month&#x27;s numbers with the title and a short summary.</p><span class="meta"><span><a href="https://github.com/dmgerbino/us-unemployment-reports/commit/ae2e7c7">See the code change</a></span></span></li>
+<li><span class="kind">Fix</span><p class="txt">Fixed the payroll revisions chart on narrow phones. The notes beside each bar, like &quot;+30K vs first,&quot; now wrap to a second line instead of being cut off.</p><span class="meta"><span><a href="https://github.com/dmgerbino/us-unemployment-reports/commit/bc580da">See the code change</a></span></span></li>
+<li><span class="kind">Fix</span><p class="txt">Fixed the six headline figures at the top of the report so they sit in even rows: three across on a computer, two on a tablet and one on a phone. Before, a wide screen could leave an empty space in the grid.</p><span class="meta"><span><a href="https://github.com/dmgerbino/us-unemployment-reports/commit/c7bef17">See the code change</a></span></span></li>
+<li><span class="kind">New report</span><p class="txt">Published the first edition, the November 2026 report, from the BLS jobs report released December 4: the headline numbers, young workers as the month&#x27;s story, the U-1 to U-6 ladder, the last six readings, payroll revisions, definitions and a step-by-step comparison of the measures.</p><span class="meta"><span><a href="2026-11.html">November 2026 report</a></span><span><a href="https://github.com/dmgerbino/us-unemployment-reports/commit/182a26b">See the code change</a></span></span></li>
+<li><span class="kind">Site</span><p class="txt">Before launch, took two things out of the draft: a sign-up box for update alerts and a &quot;Visualization by&quot; credit line. Neither appeared on the live site.</p></li>
+</ul></section>
+<footer><!-- footnav:start --><nav class="footnav" aria-label="Site"><a href="index.html">Latest report</a><a href="archive.html">All monthly reports</a><a href="changes.html">Changes</a></nav><!-- footnav:end --></footer>
+</main>
+<script>(function(){var r=document.documentElement,c=document.getElementById("theme-toggle"),l=document.getElementById("theme-label");
+function set(d){r.setAttribute("data-theme",d?"dark":"light");c.checked=d;c.setAttribute("aria-checked",String(d));l.textContent=d?"Dark mode":"Light mode"}
+set(r.getAttribute("data-theme")!=="light");
+c.addEventListener("change",function(){set(c.checked);try{localStorage.setItem("ul-theme",c.checked?"dark":"light")}catch(e){}})})()</script>
+</body></html>

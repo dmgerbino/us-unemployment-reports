@@ -157,6 +157,7 @@ tr:last-child td{border-bottom:0}
 .log time{font-family:var(--font-data);font-size:.875rem;color:var(--muted)}
 
 footer{border-top:1px solid var(--rule);padding-top:24px;display:flex;flex-direction:column;gap:8px;font-size:.875rem;color:var(--muted)}
+.footnav{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:8px}
 
 @media (max-width:560px){
   .measure{grid-template-columns:1fr;gap:12px}
@@ -382,17 +383,19 @@ footer{border-top:1px solid var(--rule);padding-top:24px;display:flex;flex-direc
 <section aria-labelledby="updates">
   <span class="eyebrow">8 · Updates</span>
   <h2 id="updates">This page changes when BLS changes its numbers</h2>
-  <p>Each month's jobs report gets its own page, and this page always shows the latest one. When BLS revises a number shown here, the page is corrected and the change is listed below, with the old and new values.</p>
+  <p>Each month's jobs report gets its own page, and the home page always shows the latest one. When BLS revises a number shown here, the page is corrected and the change is listed below, with the old and new values.</p>
+  <p>Every change to the whole site, including design, wording and typography fixes, is on the <a href="changes.html">Changes page</a>.</p>
   <p class="small"><a href="archive.html">All monthly reports</a></p>
   <h3>What changed on this page</h3>
-  <ul class="log">
-    <li><time datetime="2026-12-18">Dec 18, 2026</time><span>First edition, from the November 2026 report released December 4.</span></li>
-  </ul>
+  <ul class="log"><!-- changes:start -->
+    <li><time datetime="2026-12-18">Dec 18, 2026</time><span>Published the first edition, the November 2026 report, from the BLS jobs report released December 4: the headline numbers, young workers as the month&#x27;s story, the U-1 to U-6 ladder, the last six readings, payroll revisions, definitions and a step-by-step comparison of the measures.</span></li>
+  <!-- changes:end --></ul>
 </section>
 
 <footer>
   <span><strong>Sources.</strong> U.S. Bureau of Labor Statistics, <a href="https://www.bls.gov/news.release/empsit.nr0.htm" target="_blank" rel="noopener">The Employment Situation, November 2026</a>, released December 4, 2026; <a href="https://www.bls.gov/news.release/empsit.t15.htm" target="_blank" rel="noopener">Table A-15, Alternative measures of labor underutilization</a>; <a href="https://www.bls.gov/news.release/empsit.t01.htm" target="_blank" rel="noopener">Table A-1</a>; <a href="https://www.bls.gov/news.release/empsit.t10.htm" target="_blank" rel="noopener">Table A-10</a>; <a href="https://www.bls.gov/web/empsit/cesnaicsrev.htm" target="_blank" rel="noopener">CES revisions to total nonfarm</a>.</span>
   <span>Household-survey measures (unemployment rates, U-1 to U-6, participation) come from the Current Population Survey of about 60,000 households. Payroll jobs and earnings come from the establishment survey of businesses and government agencies. Next release: January 8, 2027 (December data).</span>
+<!-- footnav:start --><nav class="footnav" aria-label="Site"><a href="index.html">Latest report</a><a href="archive.html">All monthly reports</a><a href="changes.html">Changes</a></nav><!-- footnav:end -->
 </footer>
 
 </div>

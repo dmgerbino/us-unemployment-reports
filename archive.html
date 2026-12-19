@@ -29,7 +29,7 @@
 /* @dmgerbino design system. Dark is the default; light applies only when the reader picks it. */
 :root{font-size:16px;color-scheme:dark;--bg:#000000;--surface:#0D0D0D;--ink:#F0EDEA;--muted:#888580;--rule:#1F1F1F;--accent:#5B9BD5;--mark:#FF6B52;--toggle-track:#1F1F1F;--knob:#F0EDEA}
 :root[data-theme="light"]{color-scheme:light;--bg:#F7F6F3;--surface:#FFFFFF;--ink:#1A1918;--muted:#5C5750;--rule:#E2DFD8;--accent:#2C4A6E;--mark:#C8412D;--toggle-track:#E2DFD8;--knob:#FFFFFF}
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 main{max-width:46rem;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px}
@@ -43,20 +43,29 @@ main{max-width:46rem;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 .toggle input:focus-visible+.toggle-track{outline:3px solid var(--mark);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.toggle-track::after{transition:none}}
 h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:1.953rem;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:1.25rem;line-height:1.3;margin:16px 0 8px}
 p{margin:0;color:var(--muted);max-width:60ch}
 a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
-ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-li a{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:12px;padding:12px 16px;color:inherit;text-decoration:none}
-li a:hover{border-color:var(--accent)}
-li .nm{font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
-li .hl{line-height:1.4}
+.reports{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.reports li a{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:12px;padding:12px 16px;color:inherit;text-decoration:none}
+.reports li a:hover{border-color:var(--accent)}
+.reports .nm{font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.reports .hl{line-height:1.4}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.log li{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.log .kind{align-self:flex-start;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.log .txt{margin:0;color:var(--ink);line-height:1.5;max-width:none}
+.log .meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.875rem;color:var(--muted)}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:24px;font-size:.875rem;color:var(--muted)}
+.footnav{display:flex;flex-wrap:wrap;gap:8px 24px}
 </style></head><body><main>
 <div class="top"><span id="theme-label" aria-live="polite">Dark mode</span><label class="toggle" for="theme-toggle"><input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="true" checked><span class="toggle-track"></span></label></div>
 <h1>The Unemployment Ladder: all monthly reports</h1>
 <p>Each report explains the six BLS unemployment measures (U-1 to U-6), the month's headline numbers and story, and how earlier numbers were revised. <a href="index.html">Latest report</a></p>
-<ul>
+<ul class="reports">
 <li><a href="2026-11.html"><span class="nm">November 2026</span><span class="hl">The rate fell to 4.0%, but mostly because fewer people were looking</span></a></li>
 </ul>
+<footer><!-- footnav:start --><nav class="footnav" aria-label="Site"><a href="index.html">Latest report</a><a href="archive.html">All monthly reports</a><a href="changes.html">Changes</a></nav><!-- footnav:end --></footer>
 </main>
 <script>(function(){var r=document.documentElement,c=document.getElementById("theme-toggle"),l=document.getElementById("theme-label");
 function set(d){r.setAttribute("data-theme",d?"dark":"light");c.checked=d;c.setAttribute("aria-checked",String(d));l.textContent=d?"Dark mode":"Light mode"}

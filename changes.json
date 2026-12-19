@@ -1,0 +1,61 @@
+[
+  {
+    "date": "2026-12-19",
+    "kind": "site",
+    "text": "Added this Changes page. It lists every change to the site, from new reports and BLS revisions to small design, wording and typography fixes. Every page links to it from the footer, and each report's own \"What changed on this page\" list now comes from the same record, so the two always match."
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "design",
+    "commit": "18eb2c7",
+    "text": "Changed the color of the headline rate (4.0%) and the U-3 bar on the share image from coral to blue, because the rate fell. From now on they turn coral only in a month when the official rate rises."
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "design",
+    "commit": "7812d8c",
+    "text": "Redrew the share image in the new style: black background, the Inter typeface, a blue month label, the six measures as bars, and the release and publish dates. The bottom strip stays empty because X shows the site name there."
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "typography",
+    "commit": "7812d8c",
+    "text": "Changed the typefaces from Public Sans for text and IBM Plex Mono for numbers to IBM Plex Sans for both, with IBM Plex Serif for headlines. Every text size now comes from one scale (12, 14, 16, 20, 25 and 31 pixels, with the page title growing to 49 pixels on wide screens), and all numbers use same-width digits so columns line up."
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "design",
+    "commit": "7812d8c",
+    "text": "Restyled the site to match the other @dmgerbino reports. Pages now open in dark mode on a black background, with a switch at the top to change to light mode (before, they followed your device's setting). The colors are blue for the main data, coral for changes that are bad for workers and green for changes that are good. Spacing follows an 8-pixel grid, cards have rounded corners, report pages have a link to all monthly reports at the top, and the archive lists each report as a card."
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "design",
+    "commit": "ae2e7c7",
+    "text": "Added a share image and link-preview details to every page, so a link posted on X, LinkedIn or in a text message shows a picture of the month's numbers with the title and a short summary."
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "fix",
+    "commit": "bc580da",
+    "text": "Fixed the payroll revisions chart on narrow phones. The notes beside each bar, like \"+30K vs first,\" now wrap to a second line instead of being cut off."
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "fix",
+    "commit": "c7bef17",
+    "text": "Fixed the six headline figures at the top of the report so they sit in even rows: three across on a computer, two on a tablet and one on a phone. Before, a wide screen could leave an empty space in the grid."
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "report",
+    "page": "2026-11",
+    "commit": "182a26b",
+    "text": "Published the first edition, the November 2026 report, from the BLS jobs report released December 4: the headline numbers, young workers as the month's story, the U-1 to U-6 ladder, the last six readings, payroll revisions, definitions and a step-by-step comparison of the measures."
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "site",
+    "text": "Before launch, took two things out of the draft: a sign-up box for update alerts and a \"Visualization by\" credit line. Neither appeared on the live site."
+  }
+]
